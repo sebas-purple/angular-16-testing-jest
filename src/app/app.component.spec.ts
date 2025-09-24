@@ -14,14 +14,23 @@ describe('AppComponent', () => {
 
   it(`should have as title 'angular-16-testing'`, () => {
     const fixture = TestBed.createComponent(AppComponent);
+
+    // esto tambien se puede llamar component
     const app = fixture.componentInstance;
     expect(app.title).toEqual('angular-16-testing');
   });
 
   it('should render title', () => {
     const fixture = TestBed.createComponent(AppComponent);
+
+    // component es lo se esta testeando
+    const component = fixture.componentInstance;
     fixture.detectChanges();
+
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('.content span')?.textContent).toContain('angular-16-testing app is running!');
+
+    // aqui se esta buscando el h1
+    const h1 = compiled.querySelector("h1");
+    expect(h1?.textContent).toContain(component.title);
   });
 });
